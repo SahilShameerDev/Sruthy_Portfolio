@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sruthy Ravi - Portfolio</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <meta name="description" content="Sruthy Ravi - UI/UX Designer and Frontend Developer creating beautiful, user-centered digital experiences">
+    <meta name="keywords" content="UI/UX Designer, Frontend Developer, Web Development, Portfolio, Sruthy Ravi">
+</head>
+
+<body>
+    <!-- NAVIGATION -->
+    <header>
+        <div class="logo">Sruthy Ravi</div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <section id="home" class="home-section full-screen">
+        <div class="left-image">
+            <div class="blur-circle"></div>
+            <img src="sru.png" alt="Sruthy Ravi - UI/UX Designer and Frontend Developer" class="profile-pic" />
+        </div>
+        <div class="right-text">
+            <h3>Hello, I'm</h3>
+            <h1>SRUTHY RAVI</h1>
+            <h4>And I'm a <span class="highlight" id="animated-text"></span><span class="cursor">|</span></h4>
+
+            <p>
+                I create beautiful and responsive digital experiences that seamlessly blend creative design with clean, efficient code. Let's bring your vision to life.
+            </p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/sruthy-ravi-a46150255" target="_blank" aria-label="LinkedIn Profile">
+                    <img src="linkedin.svg" alt="LinkedIn" />
+                </a>
+                <a href="https://www.instagram.com/YOUR-INSTAGRAM-ID" target="_blank" aria-label="Instagram Profile">
+                    <img src="instagram.svg" alt="Instagram" />
+                </a>
+                <a href="https://github.com/SruthyRavi" target="_blank" aria-label="GitHub Profile">
+                    <img src="github.svg" alt="GitHub" />
+                </a>
+            </div>
+
+            <a href="Sruthy_Ravi_Resume.pdf" class="btn" target="_blank">Download CV</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="about-section full-screen">
+        <div class="about-content">
+            <h2>About Me</h2>
+            <p class="short-description">
+                I'm Sruthy Ravi, a passionate <span class="highlight">UI/UX Designer</span> and <span class="highlight">Frontend Developer</span> who transforms ideas into thoughtful, visually compelling, and user-friendly digital experiences. With a deep passion for design thinking and interface clarity, I craft intuitive layouts that seamlessly connect users with technology. Whether it's prototyping in Figma or building with modern web technologies, I bridge the gap between creativity and functionality.
+            </p>
+
+            <button class="see-more-btn" onclick="togglePopup()">Learn More About Me</button>
+
+            <!-- Glassmorphism Popup -->
+            <div id="about-popup" class="glass-popup">
+                <button class="close-btn" onclick="togglePopup()" aria-label="Close popup">×</button>
+                <p>
+                    I'm deeply passionate about combining creativity and logic to build seamless user experiences. With a
+                    strong foundation in <span class="highlight">HTML, CSS, JavaScript, React</span>, and design tools like <span class="highlight">Figma</span>, I specialize in creating responsive and
+                    accessible interfaces that align with user needs and business goals. My expertise extends to modern development practices, version control with <span class="highlight">Git</span>, and delivering both design and development solutions
+                    efficiently.
+                    <br><br>
+                    I've worked on several impactful projects, including <span class="highlight">LegalEase</span> – an
+                    AI-powered legal assistant that simplifies legal processes, <span class="highlight">Wellnite</span> – a comprehensive mental wellness platform promoting mindful living, and
+                    <span class="highlight">HabitCue</span> – an intelligent daily wellbeing tracker that helps users build positive habits. Each project has challenged me to
+                    prioritize user-centered design and clean, maintainable code while solving real-world problems.
+                    <br><br>
+                    I thrive at the intersection of design and development, turning innovative ideas into engaging,
+                    functional digital products that make a difference in people's lives. My goal is to create technology that feels natural and empowering to use.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services-section full-screen">
+        <div class="container">
+            <h2 class="section-title">My <span class="highlight">Services</span></h2>
+
+            <div class="services-container">
+                <!-- Service 1 -->
+                <div class="service-box">
+                    <h3>UI/UX Designer</h3>
+                    <p><i>Using Figma, I bring ideas to life through clean, user-centric designs that blend function
+                            with visual elegance.</i></p>
+                    <button class="btn-read" onclick="openModal('uiux-modal')">Read More</button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-box">
+                    <h3>Web Development</h3>
+                    <p><i>With proficiency in HTML, CSS, and JavaScript, I develop responsive web interfaces that are
+                            optimized for performance and accessibility, including real-time projects like my personal
+                            portfolio and the LegalEase platform.</i></p>
+                    <button class="btn-read" onclick="openModal('webdev-modal')">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- UI/UX Modal -->
+    <div class="modal" id="uiux-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('uiux-modal')">&times;</span>
+            <h3>UI/UX Designer</h3>
+            <p>
+                I specialize in crafting responsive, user-centric interfaces using tools like Figma and Adobe XD. With
+                hands-on experience in UI planning and design execution, I've created interactive portfolio designs and
+                contributed to the interface strategy of projects like <span class="highlight">LegalEase</span>. My
+                workflow includes wireframing, high-fidelity prototyping, and conducting usability iterations to ensure
+                a seamless user experience. I focus on accessibility standards and mobile-first design to deliver
+                intuitive and visually consistent layouts across devices.
+            </p>
+            <p>
+                My design philosophy centers around empathy and user needs, ensuring that every interface I create is
+                not only visually appealing but also functional and easy to navigate.
+            </p>
+        </div>
+    </div>
+
+    <!-- WebDev Modal -->
+    <div class="modal" id="webdev-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('webdev-modal')">&times;</span>
+            <h3>Web Development</h3>
+            <p>
+                I build fully responsive and interactive websites using HTML, CSS, JavaScript, and frameworks like
+                React. My development emphasizes clean, modular code, SEO optimization, and performance tuning. I've
+                developed and contributed to real-world projects such as <span class="highlight">LegalEase</span> (an
+                AI-based legal assistant), <span class="highlight">Wellnite</span> (a mental wellness platform), and
+                <span class="highlight">HabitCue</span> (a daily habit reminder app), focusing on both functionality and
+                user experience. I also ensure cross-browser compatibility and mobile responsiveness for seamless
+                accessibility.
+            </p>
+            <p>
+                My approach to web development combines creativity with technical expertise, ensuring that every project
+                not only meets client requirements but also provides an engaging user experience.
+            </p>
+        </div>
+    </div>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects" class="projects-section full-screen">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <img src="project1.png" alt="Wellnite Project">
+                <div class="project-overlay">
+                    <h3>Wellnite</h3>
+                    <p>A calming mental health app offering nightly check-ins, mood tracking, and self-care reminders.</p>
+                    <a href="legal.pdf" target="_blank">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="project2.png" alt="LegalEase Project">
+                <div class="project-overlay">
+                    <h3>LegalEase</h3>
+                    <p>
+                        LegalEase is an AI-based legal assistant that classifies user queries and provides legal
+                        guidance through a smart web interface.
+                    </p>
+                    <a href="legal.pdf" target="_blank">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="project3.png" alt="HabitCue Project">
+                <div class="project-overlay">
+                    <h3>HabitCue</h3>
+                    <p>Daily wellness app with habit tracking, reminders, and personalized routines.</p>
+                    <a href="#" target="_blank">View Project</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="project4.png" alt="CalorieTrack Project">
+                <div class="project-overlay">
+                    <h3>CalorieTrack</h3>
+                    <p>
+                        CalorieTrack is an AI-based app that calculates BMI and calorie needs, offering health tips
+                        based on user data.
+                    </p>
+                    <a href="#" target="_blank">View Project</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="contact-section full-screen">
+        <h2 class="section-title">Get In Touch</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea rows="6" placeholder="Tell me about your project or just say hello!" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/sruthy-ravi-a46150255" target="_blank" aria-label="LinkedIn Profile">
+                <img src="linkedin.svg" alt="LinkedIn" />
+            </a>
+            <a href="https://github.com/SruthyRavi" target="_blank" aria-label="GitHub Profile">
+                <img src="github.svg" alt="GitHub" />
+            </a>
+            <a href="https://www.instagram.com/yourhandle" target="_blank" aria-label="Instagram Profile">
+                <img src="instagram.svg" alt="Instagram" />
+            </a>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Sruthy Ravi. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+
+</html>
