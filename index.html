@@ -23,6 +23,7 @@
                 <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="#skills">Skills</a></li>
                 <li><a href="#projects">Projects</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -32,8 +33,16 @@
     <!-- HOME SECTION -->
     <section id="home" class="home-section full-screen">
         <div class="left-image">
-            <div class="blur-circle"></div>
-            <img src="sru.png" alt="Sruthy Ravi - UI/UX Designer and Frontend Developer" class="profile-pic" />
+            <div class="profile-orbit">
+                <div class="blur-circle"></div>
+                <img src="sru.png" alt="Sruthy Ravi - UI/UX Designer and Frontend Developer" class="profile-pic" />
+                <!-- Floating skill badges -->
+                <span class="floating-badge badge-html" aria-label="HTML">HTML</span>
+                <span class="floating-badge badge-css" aria-label="CSS">CSS</span>
+                <span class="floating-badge badge-js" aria-label="JavaScript">JS</span>
+                <span class="floating-badge badge-figma" aria-label="Figma">Figma</span>
+                <span class="floating-badge badge-react" aria-label="React">React</span>
+            </div>
         </div>
         <div class="right-text">
             <h3>Hello, I'm</h3>
@@ -111,6 +120,55 @@
                             optimized for performance and accessibility, including real-time projects like my personal
                             portfolio and the LegalEase platform.</i></p>
                     <button class="btn-read" onclick="openModal('webdev-modal')">Read More</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION (NEW) -->
+    <section id="skills" class="skills-section full-screen">
+        <div class="skills-inner">
+            <h2 class="section-title">Core <span class="highlight">Skills</span></h2>
+            <p class="skills-intro">A fusion of design thinking and front-end engineering. I craft intuitive interfaces and build them with scalable, accessible code.</p>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Design</h3>
+                    <div class="chips">
+                        <span class="chip">UI Design</span>
+                        <span class="chip">UX Research</span>
+                        <span class="chip">Wireframing</span>
+                        <span class="chip">Prototyping</span>
+                        <span class="chip">Design Systems</span>
+                        <span class="chip">Accessibility</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Frontend</h3>
+                    <div class="chips">
+                        <span class="chip">HTML5</span>
+                        <span class="chip">CSS3 / Flex / Grid</span>
+                        <span class="chip">JavaScript (ES6+)</span>
+                        <span class="chip">React</span>
+                        <span class="chip">Responsive</span>
+                        <span class="chip">Performance</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Tools & Workflow</h3>
+                    <div class="chips">
+                        <span class="chip">Figma</span>
+                        <span class="chip">Git / GitHub</span>
+                        <span class="chip">Version Control</span>
+                        <span class="chip">Problem Solving</span>
+                        <span class="chip">Collaboration</span>
+                        <span class="chip">Agile</span>
+                    </div>
+                </div>
+            </div>
+            <div class="stack-marquee" aria-hidden="true">
+                <div class="marquee-track">
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Figma</span><span>UI/UX</span><span>Accessibility</span><span>Responsive</span>
+                    <span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span><span>Figma</span><span>UI/UX</span><span>Accessibility</span><span>Responsive</span>
                 </div>
             </div>
         </div>
@@ -208,14 +266,45 @@
     <!-- CONTACT SECTION -->
     <section id="contact" class="contact-section full-screen">
         <h2 class="section-title">Get In Touch</h2>
-        <form class="contact-form">
-            <input type="text" placeholder="Your Name" required>
-            <input type="email" placeholder="Your Email" required>
-            <textarea rows="6" placeholder="Tell me about your project or just say hello!" required></textarea>
-            <button type="submit">Send Message</button>
-        </form>
-
-        <div class="social-icons">
+        <p class="contact-tagline">Have an idea, a collaboration, or just want to say hello? Let's build something meaningful together.</p>
+        <div class="contact-wrapper">
+            <div class="contact-cards">
+                <div class="contact-info-card stagger">
+                    <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+                    <h3>Email</h3>
+                    <p><a href="mailto:sruthyravi1123@gmail.com">sruthyravi1123@gmail.com</a></p>
+                </div>
+                <div class="contact-info-card stagger">
+                    <span class="icon"><i class="fa-solid fa-location-dot"></i></span>
+                    <h3>Location</h3>
+                    <p>India (Remote Ready)</p>
+                </div>
+                <div class="contact-info-card stagger">
+                    <span class="icon"><i class="fa-solid fa-clock"></i></span>
+                    <h3>Response</h3>
+                    <p>Typically within 24h</p>
+                </div>
+            </div>
+            <form id="contact-form" class="contact-form stagger" novalidate>
+                <input type="hidden" name="_subject" value="New Portfolio Inquiry" />
+                <input type="hidden" name="_captcha" value="false" />
+                <div class="form-field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" placeholder="Your Name" required aria-required="true">
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" placeholder="Your Email" required aria-required="true">
+                </div>
+                <div class="form-field full">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Tell me about your project or just say hello!" required aria-required="true"></textarea>
+                </div>
+                <button type="submit" aria-label="Send message" class="stagger">Send Message</button>
+                <div id="form-status" role="status" aria-live="polite" class="stagger"></div>
+            </form>
+        </div>
+        <div class="social-icons stagger">
             <a href="https://www.linkedin.com/in/sruthy-ravi-a46150255" target="_blank" aria-label="LinkedIn Profile">
                 <img src="linkedin.svg" alt="LinkedIn" />
             </a>
@@ -227,7 +316,7 @@
             </a>
         </div>
     </section>
-    
+
     <!-- FOOTER -->
     <footer>
         <p>&copy; 2025 Sruthy Ravi. All rights reserved.</p>

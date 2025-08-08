@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeNavbarEffects();
     initializeParallaxEffects();
     initializeFormSubmission();
+    observeContactSection();
 });
 
 // Enhanced typewriter effect
@@ -53,6 +54,20 @@ function initializeScrollAnimations() {
     animatedElements.forEach(el => {
         observer.observe(el);
     });
+}
+
+function observeContactSection() {
+    const contact = document.querySelector('.contact-section');
+    if (!contact) return;
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                contact.classList.add('in-view');
+                io.disconnect();
+            }
+        });
+    }, { threshold: 0.25 });
+    io.observe(contact);
 }
 
 // Navbar scroll effects
@@ -108,33 +123,89 @@ function initializeParallaxEffects() {
     });
 }
 
-// Enhanced form submission
+// Enhanced form submission (updated for EmailJS)
 function initializeFormSubmission() {
     const form = document.querySelector('.contact-form');
-    
+    const status = document.getElementById('form-status');
+
+    // EmailJS config (user must add their own public key & service/template IDs)
+    const EMAILJS_PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
+    const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+
+    // Abort if placeholders still present (avoid runtime errors)
+    if (!form) return;
+
+    if (!window.emailjs) {
+        // Dynamically load EmailJS SDK once
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+        script.onload = () => {
+            emailjs.init(EMAILJS_PUBLIC_KEY);
+        };
+        document.head.appendChild(script);
+    } else {
+        emailjs.init(EMAILJS_PUBLIC_KEY);
+    }
+
     form.addEventListener('submit', function(e) {
         e.preventDefault();
-        
         const button = form.querySelector('button[type="submit"]');
         const originalText = button.textContent;
-        
-        // Animate button
+        status.textContent = '';
+        status.className = '';
+
+        // Basic validation
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const message = form.message.value.trim();
+
+        if (!name || !email || !message) {
+            status.textContent = 'Please fill out all fields.';
+            status.classList.add('error');
+            return;
+        }
+
         button.textContent = 'Sending...';
-        button.style.background = 'linear-gradient(45deg, #00ccdd, #01eeff)';
         button.disabled = true;
-        
-        // Simulate form submission
-        setTimeout(() => {
-            button.textContent = 'Message Sent!';
-            button.style.background = 'linear-gradient(45deg, #00ff88, #00dd77)';
-            
-            setTimeout(() => {
-                button.textContent = originalText;
-                button.style.background = 'linear-gradient(45deg, #01eeff, #00ccdd)';
-                button.disabled = false;
+
+        const templateParams = {
+            from_name: name,
+            reply_to: email,
+            message: message,
+            to_email: 'sruthyravi1123@gmail.com'
+        };
+
+        // If EmailJS IDs are not configured, fallback to mailto link
+        if (EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) {
+            const mailto = `mailto:sruthyravi1123@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nSender Email: ' + email)}`;
+            window.location.href = mailto;
+            status.textContent = 'Opening your mail client...';
+            status.classList.add('success');
+            button.textContent = originalText;
+            button.disabled = false;
+            form.reset();
+            return;
+        }
+
+        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
+            .then(() => {
+                status.textContent = 'Message sent successfully!';
+                status.classList.add('success');
+                button.textContent = 'Sent!';
                 form.reset();
-            }, 2000);
-        }, 1500);
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 2000);
+            })
+            .catch((err) => {
+                console.error(err);
+                status.textContent = 'Failed to send. Please try again later.';
+                status.classList.add('error');
+                button.textContent = originalText;
+                button.disabled = false;
+            });
     });
 }
 
