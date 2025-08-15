@@ -1561,3 +1561,100 @@ footer p {
   .badge-js { right: 0; }
   .profile-orbit::after { width: 360px; height: 360px; }
 }
+
+/* UI/UX Projects Section */
+.uiux-projects-section {
+    background: linear-gradient(135deg, #1e1f26 0%, #2a2d3a 50%, #1e1f26 100%);
+    padding: 100px 60px;
+    text-align: center;
+    position: relative;
+}
+
+.uiux-projects-section .section-title span {
+    color: #01eeff;
+}
+
+.uiux-projects-container {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.uiux-project {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid rgba(1, 238, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.uiux-project:hover {
+    transform: translateY(-5px);
+    border-color: rgba(1, 238, 255, 0.3);
+    box-shadow: 0 20px 40px rgba(1, 238, 255, 0.15);
+}
+
+.uiux-image img {
+    width: 400px;
+    height: auto;
+    border-radius: 15px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.uiux-project:hover .uiux-image img {
+    transform: scale(1.05);
+}
+
+.uiux-details {
+    text-align: left;
+    flex: 1;
+}
+
+.uiux-details h3 {
+    font-size: 24px;
+    color: #01eeff;
+    margin-bottom: 15px;
+}
+
+.uiux-details p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 20px;
+}
+
+.uiux-details a {
+    color: #01eeff;
+    font-size: 16px;
+    text-decoration: none;
+    border: 1px solid #01eeff;
+    padding: 10px 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.uiux-details a:hover {
+    background: #01eeff;
+    color: #000;
+}
+
+@media (max-width: 900px) {
+    .uiux-project {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .uiux-details {
+        text-align: center;
+    }
+
+    .uiux-image img {
+        width: 100%;
+    }
+}
