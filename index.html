@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <meta name="description" content="Sruthy Ravi - UI/UX Designer and Frontend Developer creating beautiful, user-centered digital experiences">
     <meta name="keywords" content="UI/UX Designer, Frontend Developer, Web Development, Portfolio, Sruthy Ravi">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 </head>
 
 <body>
@@ -40,8 +42,8 @@
                 <span class="floating-badge badge-html" aria-label="HTML">HTML</span>
                 <span class="floating-badge badge-css" aria-label="CSS">CSS</span>
                 <span class="floating-badge badge-js" aria-label="JavaScript">JS</span>
-                <span class="floating-badge badge-figma" aria-label="Figma">Figma</span>
-                <span class="floating-badge badge-react" aria-label="React">React</span>
+                <span class="floating-badge badge-figma" aria-label="Figma">React</span>
+                <span class="floating-badge badge-react" aria-label="React">Figma</span>
             </div>
         </div>
         <div class="right-text">
@@ -70,32 +72,50 @@
 
     <!-- ABOUT SECTION -->
     <section id="about" class="about-section full-screen">
-        <div class="about-content">
-            <h2>About Me</h2>
-            <p class="short-description">
-                I'm Sruthy Ravi, a passionate <span class="highlight">UI/UX Designer</span> and <span class="highlight">Frontend Developer</span> who transforms ideas into thoughtful, visually compelling, and user-friendly digital experiences. With a deep passion for design thinking and interface clarity, I craft intuitive layouts that seamlessly connect users with technology. Whether it's prototyping in Figma or building with modern web technologies, I bridge the gap between creativity and functionality.
-            </p>
-
-            <button class="see-more-btn" onclick="togglePopup()">Learn More About Me</button>
-
-            <!-- Glassmorphism Popup -->
-            <div id="about-popup" class="glass-popup">
-                <button class="close-btn" onclick="togglePopup()" aria-label="Close popup">×</button>
-                <p>
-                    I'm deeply passionate about combining creativity and logic to build seamless user experiences. With a
-                    strong foundation in <span class="highlight">HTML, CSS, JavaScript, React</span>, and design tools like <span class="highlight">Figma</span>, I specialize in creating responsive and
-                    accessible interfaces that align with user needs and business goals. My expertise extends to modern development practices, version control with <span class="highlight">Git</span>, and delivering both design and development solutions
-                    efficiently.
-                    <br><br>
-                    I've worked on several impactful projects, including <span class="highlight">LegalEase</span> – an
-                    AI-powered legal assistant that simplifies legal processes, <span class="highlight">Wellnite</span> – a comprehensive mental wellness platform promoting mindful living, and
-                    <span class="highlight">HabitCue</span> – an intelligent daily wellbeing tracker that helps users build positive habits. Each project has challenged me to
-                    prioritize user-centered design and clean, maintainable code while solving real-world problems.
-                    <br><br>
-                    I thrive at the intersection of design and development, turning innovative ideas into engaging,
-                    functional digital products that make a difference in people's lives. My goal is to create technology that feels natural and empowering to use.
+        <div class="about-decor">
+            <span class="glow orb1"></span>
+            <span class="glow orb2"></span>
+            <svg class="about-ring" viewBox="0 0 400 400" aria-hidden="true">
+                <defs>
+                    <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#01eeff" />
+                        <stop offset="100%" stop-color="#00ccdd" />
+                    </linearGradient>
+                </defs>
+                <circle cx="200" cy="200" r="160" stroke="url(#ringGradient)" stroke-width="1.5" fill="none" stroke-dasharray="6 12" stroke-linecap="round" />
+            </svg>
+        </div>
+        <div class="about-content about-grid">
+            <div class="about-intro">
+                <h2 class="about-title about-anim">About Me</h2>
+                <p class="short-description about-anim">
+                    I'm Sruthy Ravi, a passionate <span class="highlight">UI/UX Designer</span> and <span class="highlight">Frontend Developer</span> who transforms ideas into thoughtful, visually compelling, and user-friendly digital experiences. I bridge the gap between design thinking and scalable front-end engineering to craft interfaces that feel natural, inclusive, and purposeful.
                 </p>
+                <div class="about-stats">
+                    <div class="stat-card about-anim">
+                        <h3><span data-counter="25">0</span>+</h3>
+                        <p>UI Screens Prototyped</p>
+                    </div>
+                    <div class="stat-card about-anim">
+                        <h3><span data-counter="10">0</span>+</h3>
+                        <p>Projects & Concepts</p>
+                    </div>
+                </div>
+                <button class="see-more-btn about-anim" onclick="togglePopup()">Learn More About Me</button>
             </div>
+        </div>
+        <!-- Glassmorphism Popup -->
+        <div id="about-popup" class="glass-popup">
+            <button class="close-btn" onclick="togglePopup()" aria-label="Close popup">×</button>
+            <p>
+                I'm deeply passionate about combining creativity and logic to build seamless user experiences. With a
+                strong foundation in <span class="highlight">HTML, CSS, JavaScript, React</span>, and design tools like <span class="highlight">Figma</span>, I specialize in creating responsive and
+                accessible interfaces that align with user needs and business goals. My expertise extends to modern development practices, version control with <span class="highlight">Git</span>, and delivering both design and development solutions efficiently.
+                <br><br>
+                I've worked on impactful concepts including <span class="highlight">LegalEase</span>, <span class="highlight">Wellnite</span>, and <span class="highlight">HabitCue</span>, each sharpening my focus on usability, design systems, and meaningful product outcomes.
+                <br><br>
+                I thrive at the intersection of design and development—turning insights into engaging, scalable digital products.
+            </p>
         </div>
     </section>
 

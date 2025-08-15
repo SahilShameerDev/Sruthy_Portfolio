@@ -123,30 +123,15 @@ function initializeParallaxEffects() {
     });
 }
 
-// Enhanced form submission (updated for EmailJS)
+// Enhanced form submission (updated for Google Sheets)
 function initializeFormSubmission() {
     const form = document.querySelector('.contact-form');
     const status = document.getElementById('form-status');
 
-    // EmailJS config (user must add their own public key & service/template IDs)
-    const EMAILJS_PUBLIC_KEY = 'YOUR_EMAILJS_PUBLIC_KEY';
-    const EMAILJS_SERVICE_ID = 'YOUR_SERVICE_ID';
-    const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+    // Google Sheets Web App URL
+    const GOOGLE_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbxr81PIiV2I_WryUfD0BlRN9YZAD4_mfUES0-rVEUOpvfUAizyU4oPEYLMte_7Wa6tV/exec';
 
-    // Abort if placeholders still present (avoid runtime errors)
     if (!form) return;
-
-    if (!window.emailjs) {
-        // Dynamically load EmailJS SDK once
-        const script = document.createElement('script');
-        script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-        script.onload = () => {
-            emailjs.init(EMAILJS_PUBLIC_KEY);
-        };
-        document.head.appendChild(script);
-    } else {
-        emailjs.init(EMAILJS_PUBLIC_KEY);
-    }
 
     form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -166,48 +151,170 @@ function initializeFormSubmission() {
             return;
         }
 
-        button.textContent = 'Sending...';
-        button.disabled = true;
-
-        const templateParams = {
-            from_name: name,
-            reply_to: email,
-            message: message,
-            to_email: 'sruthyravi1123@gmail.com'
-        };
-
-        // If EmailJS IDs are not configured, fallback to mailto link
-        if (EMAILJS_PUBLIC_KEY.startsWith('YOUR_')) {
-            const mailto = `mailto:sruthyravi1123@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nSender Email: ' + email)}`;
-            window.location.href = mailto;
-            status.textContent = 'Opening your mail client...';
-            status.classList.add('success');
-            button.textContent = originalText;
-            button.disabled = false;
-            form.reset();
+        // Email validation
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            status.textContent = 'Please enter a valid email address.';
+            status.classList.add('error');
             return;
         }
 
-        emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams)
-            .then(() => {
-                status.textContent = 'Message sent successfully!';
+        button.textContent = 'Sending...';
+        button.disabled = true;
+
+        // Create form data for Google Sheets (matching your script's expected parameters)
+        const formData = new URLSearchParams();
+        formData.append('name', name);
+        formData.append('email', email);
+        formData.append('message', message);
+        formData.append('timestamp', new Date().toISOString()); // Add timestamp
+
+        // Send to Google Sheets with improved error handling
+        fetch(GOOGLE_SHEETS_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: formData,
+            redirect: 'follow' // Follow redirects
+        })
+        .then(response => {
+            console.log('Response status:', response.status);
+            console.log('Response URL:', response.url);
+            
+            // If we get a redirect to googleusercontent.com, it might still work
+            if (response.url.includes('googleusercontent.com') || response.status === 200) {
+                return response.text(); // Try text first in case it's not JSON
+            } else {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+        })
+        .then(responseText => {
+            console.log('Response text:', responseText);
+            
+            // Try to parse as JSON, fallback to treating as success
+            let data;
+            try {
+                data = JSON.parse(responseText);
+            } catch (e) {
+                // If it's not JSON but we got a response, assume success
+                if (responseText && responseText.length > 0) {
+                    data = { result: 'success' };
+                } else {
+                    throw new Error('Empty response');
+                }
+            }
+            
+            if (data.result === 'success' || responseText.includes('success') || responseText.length > 10) {
+                status.textContent = 'Message sent successfully! Thank you for reaching out.';
                 status.classList.add('success');
                 button.textContent = 'Sent!';
                 form.reset();
+                
                 setTimeout(() => {
                     button.textContent = originalText;
                     button.disabled = false;
-                }, 2000);
-            })
-            .catch((err) => {
-                console.error(err);
-                status.textContent = 'Failed to send. Please try again later.';
-                status.classList.add('error');
-                button.textContent = originalText;
-                button.disabled = false;
-            });
+                    status.textContent = '';
+                    status.className = '';
+                }, 3000);
+            } else {
+                throw new Error('Google Sheets returned an error');
+            }
+        })
+        .catch((error) => {
+            console.error('Error sending to Google Sheets:', error.message || error);
+            
+            // Show user-friendly error message and use fallback
+            status.textContent = 'Sending via email backup...';
+            status.classList.add('error');
+            
+            // Fallback: mailto link
+            const mailto = `mailto:sruthyravi1123@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(name)}&body=${encodeURIComponent(message + '\n\nSender Email: ' + email)}`;
+            window.open(mailto, '_blank');
+            
+            setTimeout(() => {
+                status.textContent = 'Email client opened. Please send your message there.';
+                status.classList.remove('error');
+                status.classList.add('success');
+                button.textContent = 'Email Opened';
+                form.reset();
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    status.textContent = '';
+                    status.className = '';
+                }, 3000);
+            }, 1000);
+        });
     });
 }
+
+// GSAP animations for About section
+function initAboutAnimations() {
+    if (!window.gsap || !document.querySelector('.about-section')) return;
+    
+    // Check if ScrollTrigger is available
+    if (!window.ScrollTrigger) {
+        console.warn('ScrollTrigger not available, skipping scroll animations');
+        return;
+    }
+    
+    gsap.registerPlugin(ScrollTrigger);
+
+    const tl = gsap.timeline({
+        scrollTrigger: {
+            trigger: '.about-section',
+            start: 'top 65%',
+            once: true
+        }
+    });
+
+    tl.to('.about-anim', {
+        opacity: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'power3.out',
+        stagger: 0.15
+    });
+
+    // Stats counter with better error handling
+    const counters = document.querySelectorAll('[data-counter]');
+    counters.forEach(span => {
+        if (!span.getAttribute('data-counter')) return;
+        
+        const final = parseInt(span.getAttribute('data-counter'), 10);
+        if (isNaN(final)) return;
+        
+        // Use basic animation without ScrollTrigger for counters to avoid conflicts
+        gsap.fromTo(span, 
+            { innerText: 0 }, 
+            {
+                innerText: final,
+                duration: 2,
+                ease: 'power1.out',
+                snap: { innerText: 1 },
+                delay: 0.5 // Simple delay instead of ScrollTrigger
+            }
+        );
+    });
+
+    // Floating ring animations (simplified)
+    if (document.querySelector('.about-ring')) {
+        gsap.to('.about-ring', { rotation: 360, repeat: -1, ease: 'none', duration: 80 });
+    }
+    if (document.querySelector('.orb1')) {
+        gsap.to('.orb1', { y: -40, duration: 6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    }
+    if (document.querySelector('.orb2')) {
+        gsap.to('.orb2', { y: 50, duration: 7, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    // delay to allow GSAP script load
+    setTimeout(initAboutAnimations, 400);
+});
 
 // Modal functions
 function openModal(id) {
